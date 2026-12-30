@@ -92,18 +92,18 @@ func _make_environment() -> void:
 
 func _make_ground() -> void:
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(1500,1600)
+	plane.size = Vector2(1500,3600)
 	plane.subdivide_width = 48
 	plane.subdivide_depth = 48
 	var ground := MeshInstance3D.new()
 	ground.mesh = plane
-	ground.position = Vector3(0,-5.5,-TRACK_LENGTH*0.47)
+	ground.position = Vector3(0,-5.5,-TRACK_LENGTH*0.5)
 	ground.material_override = ground_material
 	add_child(ground)
 	var body := StaticBody3D.new()
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(1500,1,1600)
+	shape.size = Vector3(1500,1,3600)
 	collision.shape = shape
 	body.position = ground.position
 	body.add_child(collision)
@@ -246,7 +246,7 @@ func _make_mountains() -> void:
 
 func _make_guardrails() -> void:
 	var metal := _make_mat(Color(0.58,0.62,0.63),0.72,0.38)
-	for i in range(0,176,2):
+	for i in range(0,220,2):
 		var t := float(i)/220.0
 		if i%14 < 4:
 			continue
