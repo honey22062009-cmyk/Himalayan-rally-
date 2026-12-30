@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   GODOT_VERSION: 4.8-stable
@@ -85,3 +85,16 @@ jobs:
           path: build/HimalayanRally-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish direct APK release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Himalayan Rally - Latest Android Build
+          body: Standalone Android APK. Download the .apk asset and install it on your device.
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: build/HimalayanRally-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

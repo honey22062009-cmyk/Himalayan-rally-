@@ -12,13 +12,9 @@ A standalone 3D Android rally game built with **Godot 4.8**. It does not launch 
 
 ## Get the Android APK
 
-Every push to `main` starts the **Build Android APK** workflow. When the workflow succeeds:
-1. Open the repository's **Actions** tab.
-2. Open the latest successful **Build Android APK** run.
-3. Download the artifact named **Himalayan-Rally-Android-APK**.
-4. Extract the APK from the downloaded GitHub artifact and install it on Android.
+Every push to `main` starts the **Build Android APK** workflow. When the workflow succeeds, open the repository's **Releases** page and download `HimalayanRally-debug.apk` from **Himalayan Rally - Latest Android Build**. It is a direct APK asset, not a browser game and not a project ZIP.
 
-The artifact is a CI build output. This repository does not currently contain a prebuilt APK until that workflow has completed successfully.
+The APK appears only after a successful Android export.
 
 ## Controls
 
