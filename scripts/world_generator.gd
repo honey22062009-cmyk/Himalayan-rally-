@@ -2,7 +2,7 @@ extends Node3D
 class_name RallyWorld
 
 const ROAD_WIDTH := 9.2
-const TRACK_LENGTH := 1100.0
+const TRACK_LENGTH := 3000.0
 const SEGMENTS := 240
 var road_material: StandardMaterial3D
 var shoulder_material: StandardMaterial3D

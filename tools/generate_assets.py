@@ -60,7 +60,7 @@ def box(extents, pos, material, name="part", rot=None):
 def cyl(radius, height, pos, material, axis="x", sections=32, name="cylinder"):
     mesh = trimesh.creation.cylinder(radius=radius, height=height, sections=sections)
     if axis == "x":
-        mesh.apply_transform(trimesh.transformations.rotation_matrix(math.pi/2, [0,1,0]))
+        mesh.apply_transform(trimesh.transformations.rotation_matrix(math.pi/2, [0,0,1]))
     elif axis == "y":
         mesh.apply_transform(trimesh.transformations.rotation_matrix(math.pi/2, [1,0,0]))
     mesh.apply_translation(pos)

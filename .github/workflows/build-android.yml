@@ -1,5 +1,9 @@
 name: Build Android APK
 
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -45,6 +49,21 @@ jobs:
           cp -R "$RUNNER_TEMP/templates/templates/"* "$HOME/.local/share/godot/export_templates/4.8.stable/"
           godot --version
 
+
+      - name: Prepare Android debug signing and editor paths
+        run: |
+          mkdir -p "$HOME/.config/godot" "$HOME/.android"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
       - name: Generate vehicle models and textures
         run: |
           python3 -m pip install --user trimesh numpy pillow
@@ -52,16 +71,6 @@ jobs:
 
       - name: Import and validate project
         run: godot --headless --editor --path . --quit
-
-      - name: Configure Android export paths
-        run: |
-          mkdir -p "$HOME/.config/godot"
-          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
-          [gd_resource type="EditorSettings" format=3]
-          [resource]
-          export/android/android_sdk_path = "$ANDROID_HOME"
-          export/android/java_sdk_path = "$JAVA_HOME"
-          EOF
 
       - name: Export standalone APK
         run: |
